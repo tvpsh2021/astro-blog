@@ -1,0 +1,103 @@
+/* Loaded inside the content iframe only. */
+html {
+  color-scheme: light;
+}
+
+body.pr-content {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  color: #1d2327;
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  overflow-wrap: break-word;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+figure {
+  margin: 1.5em 0;
+}
+
+pre {
+  padding: 12px;
+  overflow-x: auto;
+  background: #f6f7f7;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 10px;
+  border: 1px solid #c3c4c7;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 3px solid #c3c4c7;
+}
+
+/* WordPress normally generates layout rules per page. */
+.is-layout-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+
+.is-layout-grid {
+  display: grid;
+  gap: 1em;
+}
+
+.alignleft {
+  float: left;
+  margin: 0 1em 1em 0;
+}
+
+.alignright {
+  float: right;
+  margin: 0 0 1em 1em;
+}
+
+.aligncenter {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Panels are opened by scripts, which do not run here. */
+.wp-block-accordion-panel {
+  display: block !important;
+}
+
+.lightbox-trigger {
+  display: none !important;
+}
+
+.pr-embed {
+  display: block;
+  position: static;
+  margin: 1em 0;
+  padding: 12px;
+  border: 1px solid #c3c4c7;
+  word-break: break-all;
+}
+
+/* Responsive embeds reserve space for an iframe that is now a link. */
+.wp-block-embed__wrapper::before {
+  display: none !important;
+}

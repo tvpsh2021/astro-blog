@@ -1,0 +1,641 @@
+/* Loaded on the Post Plus page only, so admin layout can be overridden. */
+#wpcontent {
+  padding-left: 0;
+}
+
+#wpbody-content {
+  padding-bottom: 0;
+}
+
+/* Notices from other plugins would push the panes below the viewport. */
+#wpfooter,
+#wpbody-content > .notice,
+#wpbody-content > .updated,
+#wpbody-content > .error,
+#wpbody-content > .update-nag {
+  display: none;
+}
+
+.pr-app {
+  display: flex;
+  height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Core button styles set display with the same specificity. */
+.pr-app [hidden] {
+  display: none !important;
+}
+
+.pr-app.is-resizing {
+  user-select: none;
+}
+
+.pr-app.is-resizing iframe {
+  pointer-events: none;
+}
+
+/* Sidebar */
+.pr-sidebar {
+  display: flex;
+  flex: 0 0 320px;
+  flex-direction: column;
+  min-width: 0;
+  background: #f6f7f7;
+}
+
+.pr-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 10px 6px;
+}
+
+.pr-toolbar .pr-search {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.pr-toolbar .dashicons {
+  vertical-align: middle;
+}
+
+.pr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px 6px;
+}
+
+.pr-filters select {
+  flex: 1 1 calc(50% - 6px);
+  min-width: 0;
+}
+
+.pr-summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pr-summary select {
+  flex: none;
+  font-size: 12px;
+}
+
+.pr-progress {
+  padding: 0 10px 8px;
+  border-bottom: 1px solid #dcdcde;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.pr-progress progress {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.pr-tree-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 6px 6px;
+  overflow: auto;
+}
+
+.pr-tree,
+.pr-tree ul {
+  margin: 0;
+  list-style: none;
+}
+
+.pr-tree li {
+  margin: 0;
+}
+
+.pr-node {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #1d2327;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pr-node:hover {
+  background: #e5e5e6;
+}
+
+.pr-node:focus-visible,
+.pr-tab button:focus-visible,
+.pr-icon-button:focus-visible,
+.pr-divider:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: -2px;
+}
+
+.pr-node[aria-current] {
+  background: #2271b1;
+  color: #fff;
+}
+
+/* The year stays visible because rows show only month and day. */
+.pr-year {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: #f6f7f7;
+  font-weight: 600;
+}
+
+/* Keeps a row scrolled into view clear of the sticky year. */
+.pr-leaf {
+  scroll-margin-top: 32px;
+}
+
+.pr-date {
+  flex: none;
+  color: #646970;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-leaf[aria-current] .pr-date {
+  color: inherit;
+}
+
+.pr-node-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-arrow {
+  flex: none;
+  border: 4px solid transparent;
+  border-right-width: 0;
+  border-left: 5px solid currentcolor;
+}
+
+.pr-node[aria-expanded="true"] .pr-arrow {
+  transform: rotate(90deg);
+}
+
+.pr-count {
+  color: #646970;
+  font-size: 12px;
+}
+
+.pr-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #dcdcde;
+  color: #2c3338;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pr-type-error {
+  margin: 4px 6px 8px;
+  padding: 8px;
+  border-left: 3px solid #d63638;
+  background: #fff;
+}
+
+.pr-tree-empty {
+  padding: 0 6px;
+  color: #646970;
+}
+
+.pr-unsupported {
+  max-height: 30%;
+  padding: 8px 10px;
+  overflow: auto;
+  border-top: 1px solid #dcdcde;
+  background: #fcf9e8;
+  font-size: 12px;
+}
+
+.pr-unsupported summary {
+  cursor: pointer;
+}
+
+.pr-divider {
+  flex: 0 0 6px;
+  background: #dcdcde;
+  touch-action: none;
+}
+
+.pr-divider.is-row {
+  cursor: col-resize;
+}
+
+.pr-divider.is-column {
+  cursor: row-resize;
+}
+
+.pr-divider:hover {
+  background: #2271b1;
+}
+
+/* Reader */
+.pr-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Positions are set by layout.js. */
+.pr-main > .pr-group,
+.pr-main > .pr-divider {
+  position: absolute;
+}
+
+.pr-group {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Blue marks the group that opens the next post; orange marks editing. */
+.is-split > .pr-group {
+  border: 3px solid #dcdcde;
+}
+
+.is-split > .pr-group.is-focused {
+  border-color: #2271b1;
+}
+
+.is-split > .pr-group.is-focused > .pr-tabbar {
+  border-bottom-color: #2271b1;
+  background: #c5d9ed;
+}
+
+/* While choosing a post, tint the group it will open in. */
+.is-split > .pr-group::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: #2271b1;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.pr-sidebar:hover ~ .is-split > .pr-group.is-focused::after,
+.is-split > .pr-group.is-drop-target::after {
+  opacity: 0.14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-split > .pr-group::after {
+    transition: none;
+  }
+}
+
+.pr-tabbar {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid #dcdcde;
+  background: #f0f0f1;
+}
+
+.pr-tabs {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.pr-tab-actions {
+  display: flex;
+  flex: none;
+  padding: 0 4px;
+}
+
+.pr-icon-button {
+  padding: 4px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #50575e;
+  cursor: pointer;
+}
+
+.pr-icon-button:hover {
+  background: #dcdcde;
+  color: #1d2327;
+}
+
+.pr-icon-button .dashicons {
+  display: block;
+}
+
+.pr-icon-down {
+  transform: rotate(90deg);
+}
+
+.pr-tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: 220px;
+  border-right: 1px solid #dcdcde;
+}
+
+.pr-tab.is-active {
+  background: #fff;
+  box-shadow: inset 0 2px #2271b1;
+}
+
+/* With several groups, only the one that opens the next post is accented. */
+.is-split > .pr-group:not(.is-focused) .pr-tab.is-active {
+  box-shadow: inset 0 2px #a7aaad;
+}
+
+/* Tab dragging */
+.pr-app.is-dragging,
+.pr-app.is-dragging button {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.pr-drag-ghost {
+  position: fixed;
+  z-index: 3;
+  max-width: 220px;
+  padding: 6px 12px;
+  overflow: hidden;
+  border: 1px solid #2271b1;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-drop-line {
+  position: fixed;
+  z-index: 2;
+  width: 3px;
+  background: #2271b1;
+  pointer-events: none;
+}
+
+.pr-tab-pencil,
+.pr-tab-dot {
+  display: none;
+  flex: none;
+  margin-left: 8px;
+}
+
+.pr-tab.is-editing .pr-tab-pencil {
+  display: block;
+  color: #b8500a;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.pr-tab.is-dirty .pr-tab-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9640d;
+}
+
+.pr-tab.is-editing,
+.is-split > .pr-group:not(.is-focused) .pr-tab.is-editing {
+  background: #fde3cc;
+  box-shadow: inset 0 3px #d9640d;
+}
+
+.pr-tab.is-preview .pr-tab-label {
+  font-style: italic;
+}
+
+.pr-tab button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pr-tab-label {
+  min-width: 0;
+  padding: 9px 4px 9px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-tab-close {
+  flex: none;
+  padding: 4px 8px;
+  font-size: 16px;
+}
+
+.pr-tab-close:hover {
+  color: #d63638;
+}
+
+.pr-panes,
+.pr-views {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* visibility, unlike display, keeps iframe scroll positions while hidden. */
+.pr-pane,
+.pr-view {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  visibility: hidden;
+}
+
+.pr-pane.is-active,
+.pr-pane.is-active .pr-view.is-active {
+  visibility: visible;
+}
+
+.pr-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #dcdcde;
+}
+
+.pr-header .pr-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pr-meta,
+.pr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pr-actions {
+  margin-left: auto;
+}
+
+/* Flex centering does not depend on the button height of the WordPress version. */
+.pr-meta .button-group {
+  display: flex;
+}
+
+.pr-meta .button-group > .button.pr-edit-button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Must outrank core's `.wp-core-ui .button .dashicons` line height. */
+.pr-meta .button-group .pr-edit-button .dashicons {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Edit mode */
+.pr-pane.is-editing .pr-header {
+  border-bottom-color: #b8500a;
+  background: #b8500a;
+  color: #fff;
+}
+
+.pr-pane.is-editing .pr-title {
+  color: #fff;
+}
+
+/* Core buttons are transparent with blue text, which is unreadable on orange.
+   The ID outranks core's hover, focus and active rules. */
+#post-plus .is-editing .button {
+  border-color: #b8500a;
+  background: #fff;
+  color: #7a3300;
+}
+
+#post-plus .is-editing .button:hover {
+  background: #fff1e5;
+  color: #5c2600;
+}
+
+#post-plus .is-editing .button.active,
+#post-plus .is-editing .button-primary {
+  border-color: #5c2600;
+  background: #5c2600;
+  box-shadow: none;
+  color: #fff;
+}
+
+#post-plus .is-editing .button-primary:hover {
+  background: #7a3300;
+  color: #fff;
+}
+
+#post-plus .is-editing .button:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5c2600;
+}
+
+.pr-pane.is-editing .pr-views {
+  border: solid #b8500a;
+  border-width: 0 6px 6px;
+}
+
+.pr-editor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff8f1;
+}
+
+.pr-editor-toolbar,
+.pr-editor-alert {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.pr-editor-toolbar {
+  border-bottom: 1px solid #f0c9a6;
+  background: #fde3cc;
+}
+
+.pr-editor-status {
+  margin-left: auto;
+}
+
+.pr-editor-alert {
+  border-left: 4px solid #d63638;
+  background: #fcf0f1;
+}
+
+.pr-editor .pr-editor-text {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: #fff8f1;
+  box-shadow: none;
+  font: 14px/1.7 Menlo, Consolas, monospace;
+  resize: none;
+}
+
+.pr-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}
+
+.pr-preview-hint {
+  margin: 0;
+  padding: 6px 16px;
+  background: #f6f7f7;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.pr-preview-hint.is-blocked {
+  background: #fcf0f1;
+  color: #8a2424;
+}
+
+.pr-message {
+  padding: 40px 24px;
+  color: #50575e;
+  text-align: center;
+}

@@ -5,7 +5,7 @@ A small WordPress plugin that calls a Cloudflare Pages Deploy Hook for selected 
 ## Install
 
 1. Create a [Cloudflare Pages Deploy Hook](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) for the branch to build.
-2. Run `npm run package:plugin` from the repository root to create `wordpress-plugin/cloudflare-pages-deploy-hook.zip`.
+2. Run `npm run package:plugin -- cloudflare-pages-deploy-hook` from the repository root to create `wordpress-plugin/dist/cloudflare-pages-deploy-hook.zip`.
 3. In WordPress admin, go to **Plugins → Add New → Upload Plugin**, select `cloudflare-pages-deploy-hook.zip`, and install or replace the existing plugin. The plugin requires WordPress 5.6+ and PHP 7.4+.
 4. Open **Settings → Cloudflare Pages Deploy Hook**, paste the Deploy Hook URL, choose the post events, and save. The URL is stored in the WordPress options table and is never displayed again in the settings form. Leave the field blank to keep the saved URL, or select **Remove the saved URL** to delete it.
 

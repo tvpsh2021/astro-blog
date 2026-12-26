@@ -44,12 +44,6 @@ Set `WP_API_BASE_URL` in the Pages build environment. Pages uses the Node.js ver
 
 Cloudflare Pages reads `public/_headers` to set `X-Robots-Tag: noindex` on `pages.dev` hosts only, so preview and staging URLs stay out of search results.
 
-## WordPress plugin
+## WordPress plugins
 
-The deploy hook plugin lives in `wordpress-plugin/` and is not part of the Astro build. See its [README](wordpress-plugin/cloudflare-pages-deploy-hook/README.md) for installation and operations. To package it for upload:
-
-```sh
-npm run package:plugin
-```
-
-This recreates `wordpress-plugin/cloudflare-pages-deploy-hook.zip` and requires the `zip` command. The zip must keep the top-level `cloudflare-pages-deploy-hook/` folder so WordPress treats it as the same plugin on upgrade. Zip files are ignored by Git.
+`wordpress-plugin/` holds WordPress plugins that are not part of the Astro build; see its [README](wordpress-plugin/README.md) for the plugin list and package commands.
