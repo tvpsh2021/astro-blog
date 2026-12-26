@@ -49,8 +49,7 @@ Cloudflare Pages reads `public/_headers` to set `X-Robots-Tag: noindex` on `page
 The deploy hook plugin lives in `wordpress-plugin/` and is not part of the Astro build. See its [README](wordpress-plugin/cloudflare-pages-deploy-hook/README.md) for installation and operations. To package it for upload:
 
 ```sh
-cd wordpress-plugin
-zip -r cloudflare-pages-deploy-hook.zip cloudflare-pages-deploy-hook -x '*.DS_Store'
+npm run package:plugin
 ```
 
-The zip must keep the top-level `cloudflare-pages-deploy-hook/` folder so WordPress treats it as the same plugin on upgrade. Zip files are ignored by Git.
+This recreates `wordpress-plugin/cloudflare-pages-deploy-hook.zip` and requires the `zip` command. The zip must keep the top-level `cloudflare-pages-deploy-hook/` folder so WordPress treats it as the same plugin on upgrade. Zip files are ignored by Git.

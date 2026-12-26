@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "package:plugin": "cd wordpress-plugin && rm -f cloudflare-pages-deploy-hook.zip && zip -r cloudflare-pages-deploy-hook.zip cloudflare-pages-deploy-hook -x '*.DS_Store'"
   },
   "repository": {
     "type": "git",
