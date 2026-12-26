@@ -27,6 +27,8 @@ npm run preview
 
 The build fetches all published posts and all categories with WordPress REST API pagination. It fails if `WP_API_BASE_URL` is not set, the API is unavailable, a fetched item count does not match `X-WP-Total`, a permalink cannot be mapped to the existing `/YYYY/MM/DD/slug/` format, or two posts share a path.
 
+Network errors, HTTP 429 and 5xx responses, and responses without valid pagination headers are retried up to four times per request, waiting 5, 10, 20, and 30 seconds. Each failure logs the status, key response headers, and the start of the response body. Other errors fail the build immediately.
+
 Besides the post pages, the build creates category and tag pages at their WordPress paths (`/category/.../`, `/tag/.../`), `/sitemap.xml`, `/rss.xml`, and `/404.html`.
 
 ## Deployment

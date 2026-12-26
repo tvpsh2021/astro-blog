@@ -3,6 +3,7 @@ if (!WORDPRESS_URL) {
   throw new Error("WP_API_BASE_URL is required. Set it in .env or the build environment.");
 }
 const PER_PAGE = 100;
+const RETRY_DELAYS_MS = [5_000, 10_000, 20_000, 30_000];
 
 interface Term {
   id: number;
@@ -115,27 +116,60 @@ function normalizePost(post: WordPressPost): Post {
   };
 }
 
-async function fetchApi(endpoint: string, params: Record<string, string>, page: number) {
-  const url = new URL(`/wp-json/wp/v2/${endpoint}`, WORDPRESS_URL);
-  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
-  url.searchParams.set("per_page", String(PER_PAGE));
-  url.searchParams.set("page", String(page));
-  const response = await fetch(url);
+class RetryableApiError extends Error {}
+
+/** Summarizes a bad response so the build log shows what answered instead of the WordPress API. */
+function describeResponse(response: Response, body: string): string {
+  const headers = ["content-type", "x-wp-total", "x-wp-totalpages", "server", "cf-cache-status", "cf-ray"]
+    .map((name) => `${name}: ${response.headers.get(name) ?? "none"}`)
+    .join(", ");
+  const detail = body.replace(/\s+/g, " ").trim().slice(0, 300);
+  return `${response.status} ${response.statusText} (url: ${response.url}, ${headers}): ${detail || "empty body"}`;
+}
+
+async function requestPage(url: URL, label: string) {
+  let response: Response;
+  let body: string;
+  try {
+    response = await fetch(url);
+    body = await response.text();
+  } catch (error) {
+    const cause = error instanceof Error ? error.cause ?? error.message : error;
+    throw new RetryableApiError(`${label} request failed: ${cause}`, { cause: error });
+  }
+
   if (!response.ok) {
-    const ray = response.headers.get("cf-ray");
-    const detail = (await response.text()).replace(/\s+/g, " ").slice(0, 300);
-    throw new Error(
-      `WordPress API ${endpoint} page ${page} failed: ${response.status} ${response.statusText}`
-      + ` (origin: ${url.origin}, cf-ray: ${ray ?? "none"})${detail ? `: ${detail}` : ""}`,
-    );
+    const message = `${label} failed: ${describeResponse(response, body)}`;
+    if (response.status === 429 || response.status >= 500) throw new RetryableApiError(message);
+    throw new Error(message);
   }
 
   const totalPages = Number(response.headers.get("X-WP-TotalPages"));
   const total = Number(response.headers.get("X-WP-Total"));
   if (!Number.isInteger(totalPages) || totalPages < 1 || !Number.isInteger(total) || total < 1) {
-    throw new Error(`WordPress API ${endpoint} page ${page} returned invalid pagination headers`);
+    throw new RetryableApiError(`${label} returned invalid pagination headers: ${describeResponse(response, body)}`);
   }
-  return { items: (await response.json()) as unknown[], totalPages, total };
+  return { items: JSON.parse(body) as unknown[], totalPages, total };
+}
+
+async function fetchApi(endpoint: string, params: Record<string, string>, page: number) {
+  const url = new URL(`/wp-json/wp/v2/${endpoint}`, WORDPRESS_URL);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  url.searchParams.set("per_page", String(PER_PAGE));
+  url.searchParams.set("page", String(page));
+  const label = `WordPress API ${endpoint} page ${page}`;
+
+  // Builds after a long idle period have received 2xx responses without the API headers.
+  for (const delay of RETRY_DELAYS_MS) {
+    try {
+      return await requestPage(url, label);
+    } catch (error) {
+      if (!(error instanceof RetryableApiError)) throw error;
+      console.warn(`${error.message}\nRetrying in ${delay / 1000}s`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  return requestPage(url, label);
 }
 
 /** Fetches every page of an endpoint and checks the item count against X-WP-Total. */
